@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#111315">
   <title>mayurnehare.dev</title>
   <style>
     * {
@@ -16,25 +15,189 @@
     body {
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
-      background-color: #080808;
-      background-image: radial-gradient(
-        #ffffff0b 0.7px, transparent 0.7px
-      );
-      background-size: 4px 4px;
-      font-family: Arial, sans-serif;
+      align-items: center;
+      background-color: #111315;
+      /* Subtle ASCII Bayer matrix texture layered onto #111315 */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 32 32'%3E%3Cstyle%3Etext%7Bfont-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8px;fill:%23ffffff;fill-opacity:0.032%7D%3C/style%3E%3Ctext x='2' y='8'%3E.%3C/text%3E%3Ctext x='18' y='8'%3E:%3C/text%3E%3Ctext x='10' y='16'%3E+%3C/text%3E%3Ctext x='26' y='16'%3E.%3C/text%3E%3Ctext x='2' y='24'%3E:%3C/text%3E%3Ctext x='18' y='24'%3E.%3C/text%3E%3Ctext x='10' y='32'%3E.%3C/text%3E%3Ctext x='26' y='32'%3E+%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+      color: #8b949e;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 2rem 1.5rem;
+      position: relative;
     }
 
+    /* Soft vignette so the center column remains crisp and readable */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at center,
+        rgba(17, 19, 21, 0.35) 0%,
+        rgba(17, 19, 21, 0.85) 85%
+      );
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+    }
+
+    /* Subtle status indicator */
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #c9d1d9;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #2ea043;
+      box-shadow: 0 0 8px rgba(46, 160, 67, 0.5);
+    }
+
+    /* Monospace title */
     h1 {
-      color: #e5e5e5;
-      font-size: clamp(28px, 5vw, 52px);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      color: #e6edf3;
+      font-size: clamp(22px, 3vw, 26px);
       font-weight: 400;
-      letter-spacing: 2px;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #7d8590;
+      margin-bottom: 32px;
+    }
+
+    .bio strong {
+      color: #c9d1d9;
+      font-weight: 500;
+    }
+
+    /* Hairline row layout */
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #c9d1d9;
+      font-weight: 500;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .section-hint {
+      color: #484f58;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-weight: 400;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #1b1f24;
+      font-size: 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .row:hover .row-title {
+      color: #e6edf3;
+    }
+
+    .row:hover .row-meta {
+      color: #2ea043;
+    }
+
+    .row-title {
+      color: #8b949e;
+      transition: color 0.15s ease;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .row-value {
+      color: #c9d1d9;
+    }
+
+    .row-meta {
+      color: #6e7681;
+      transition: color 0.15s ease;
+    }
+
+    footer {
+      margin-top: 36px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #484f58;
     }
   </style>
 </head>
 <body>
-  <h1>mayurnehare.dev</h1>
+
+  <main class="container">
+    <div class="status">
+      <span class="status-dot"></span>
+      <span>Building &amp; shipping</span>
+    </div>
+
+    <h1>mayurnehare.dev</h1>
+
+    <p class="bio">
+      <strong>Software engineer.</strong> Building quiet, fast systems and developer tools.
+    </p>
+
+    <div class="section-label">
+      <span>Index</span>
+      <span class="section-hint">2026</span>
+    </div>
+
+    <a class="row" href="https://github.com" target="_blank" rel="noopener">
+      <span class="row-title">GitHub</span>
+      <span class="row-right">
+        <span class="row-value">@mayurnehare</span>
+        <span class="row-meta">↗</span>
+      </span>
+    </a>
+
+    <a class="row" href="mailto:hello@mayurnehare.dev">
+      <span class="row-title">Contact</span>
+      <span class="row-right">
+        <span class="row-value">hello@mayurnehare.dev</span>
+        <span class="row-meta">↗</span>
+      </span>
+    </a>
+
+    <footer>
+      <span>© 2026 mayurnehare.dev</span>
+      <span>India</span>
+    </footer>
+  </main>
+
 </body>
 </html>
